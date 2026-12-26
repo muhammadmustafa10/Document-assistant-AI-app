@@ -20,8 +20,16 @@ from google.auth.transport.requests import Request
 # -----------------------------
 # App settings
 # -----------------------------
-st.set_page_config(page_title="AI Document Assistant", page_icon="ðŸ“„", layout="wide")
-st.title("ðŸ“„ AI Document Assistant")
+from pathlib import Path
+import streamlit as st
+
+ICON = str(Path(__file__).parent / "icon.png")
+
+st.set_page_config(page_title="AI Document Assistant", page_icon=ICON, layout="wide")
+
+col1, col2 = st.columns([1, 12], vertical_alignment="center")
+col1.image(ICON, width=64)
+col2.title("AI Document Assistant")
 st.caption("Upload documents or load them from Google Drive, then ask questions grounded in their contents.")
 
 CHUNK_SIZE = 900
